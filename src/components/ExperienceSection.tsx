@@ -2,37 +2,53 @@ import FadeInSection from "@/components/FadeInSection";
 
 const experiences = [
   {
-    role: "Professor",
-    department: "Department of Computer Science & Engineering",
-    institution: "National Institute of Technology",
-    period: "2020 – Present",
+    role: "IT Engineer",
+    department: "IT Sector",
+    institution: "Faculty of Technical Sciences, University of Novi Sad",
+    period: "Oct 2020 – Present",
     details: [
-      "Teaching undergraduate and postgraduate courses in machine learning and data science",
-      "Supervising Ph.D. and M.Tech research scholars",
-      "Leading curriculum development for emerging technology courses",
-      "Serving on academic administration and examination boards",
+      "IT administration and infrastructure support for the faculty",
+      "Active researcher publishing in IEEE, SCI, and international conferences",
+      "Member of international project KALCEA (Knowledge Triangle for a Low Carbon Economy)",
     ],
   },
   {
-    role: "Associate Professor",
-    department: "Department of Computer Science & Engineering",
-    institution: "College of Engineering",
-    period: "2014 – 2020",
+    role: "Researcher & Scientific Author",
+    department: "Multiple Disciplines",
+    institution: "Independent / University of Novi Sad",
+    period: "Oct 2020 – Present",
     details: [
-      "Conducted advanced research in medical image analysis",
-      "Mentored postgraduate students on thesis projects",
-      "Organized national-level workshops and seminars",
+      "Published IEEE Xplore papers on smart agriculture and machine learning",
+      "Published in SCI-listed journals (Agronomy, Ekonomika Poljoprivrede)",
+      "Presented at 30+ international conferences across Serbia, Montenegro, Russia, and Greece",
+      "Peer reviewer for Acta IMEKO, IcETRAN, and Ministry of Science project proposals",
     ],
   },
   {
-    role: "Assistant Professor",
-    department: "Department of Information Technology",
-    institution: "Institute of Engineering & Technology",
-    period: "2008 – 2014",
+    role: "Management Consultant (Freelancer)",
+    department: "Management & Business",
+    institution: "Freelancer, Novi Sad",
+    period: "Jan 2018 – 2020",
     details: [
-      "Developed foundational courses in programming and algorithms",
-      "Published initial research on pattern recognition techniques",
-      "Established undergraduate research mentorship programs",
+      "Business management consulting and advisory services",
+    ],
+  },
+  {
+    role: "Accounting & Auditing Specialist",
+    department: "Finance & Accounting",
+    institution: "Freelancer, Novi Sad",
+    period: "Dec 2012 – 2018",
+    details: [
+      "Accounting, auditing, and financial analysis services",
+    ],
+  },
+  {
+    role: "Finance Specialist",
+    department: "Finance",
+    institution: "\"Finodit\" Belgrade & \"Konsultant\" Novi Sad",
+    period: "2008 – 2012",
+    details: [
+      "Financial operations, capital valuation, and market analysis",
     ],
   },
 ];
@@ -41,7 +57,7 @@ const ExperienceSection = () => (
   <section id="experience" className="py-16 md:py-20">
     <div className="container">
       <FadeInSection>
-        <h2 className="text-3xl font-bold mb-10 text-center">Academic &amp; Professional Experience</h2>
+        <h2 className="text-3xl font-bold mb-10 text-center">Professional Experience</h2>
       </FadeInSection>
       <div className="max-w-3xl mx-auto space-y-0">
         {experiences.map((exp, i) => (

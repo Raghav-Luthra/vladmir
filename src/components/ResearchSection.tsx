@@ -3,29 +3,36 @@ import FadeInSection from "@/components/FadeInSection";
 const researchAreas = [
   {
     title: "Primary Research Areas",
-    items: ["Medical Image Processing", "Deep Learning & Neural Networks", "Pattern Recognition", "Computer-Aided Diagnosis"],
-  },
-  {
-    title: "Current Projects",
     items: [
-      "AI-Driven Early Detection of Retinal Diseases",
-      "Federated Learning for Privacy-Preserving Healthcare Analytics",
-      "Explainable AI for Clinical Decision Support Systems",
+      "Smart & Precision Agriculture",
+      "Artificial Intelligence & Machine Learning",
+      "IoT and Industry 4.0",
+      "Biomedical Engineering & BCI Systems",
+      "Computer Networks & Cybersecurity",
     ],
   },
   {
-    title: "Collaborative Work",
+    title: "Current Focus",
     items: [
-      "Joint research with AIIMS on automated pathology screening",
-      "Industry partnership with medical imaging startups",
+      "Retrofitting legacy sensor infrastructure for smart agriculture",
+      "Machine learning for photovoltaic power plant measurements",
+      "Cognitive stress prediction using support vector machines",
+      "Measurement-information systems in agriculture with AI",
     ],
   },
   {
-    title: "Grants & Funding",
+    title: "International Projects",
     items: [
-      "DST-SERB Early Career Research Award (2019)",
-      "CSIR Sponsored Research Project on Image Analysis (2021)",
-      "UGC Major Research Project Grant (2023)",
+      "KALCEA — Knowledge Triangle for a Low Carbon Economy (Erasmus+ CBHE, 2020–2023)",
+      "Research stays in Athens, Greece as part of KALCEA project",
+      "International collaborations with Omsk (Russia), Podgorica (Montenegro)",
+    ],
+  },
+  {
+    title: "Registered Patents",
+    items: [
+      "MS Word Add-in for Latin-Cyrillic conversion (Serbian) — IP Office Reg. #9478",
+      "MS Excel Add-in for Latin-Cyrillic conversion (Serbian) — IP Office Reg. #9479",
     ],
   },
 ];
@@ -34,7 +41,7 @@ const ResearchSection = () => (
   <section id="research" className="py-16 md:py-20">
     <div className="container">
       <FadeInSection>
-        <h2 className="text-3xl font-bold mb-10 text-center">Research Interests &amp; Projects</h2>
+        <h2 className="text-3xl font-bold mb-10 text-center">Research &amp; Innovation</h2>
       </FadeInSection>
       <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
         {researchAreas.map((area, i) => (
