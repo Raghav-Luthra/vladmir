@@ -2,10 +2,10 @@ import FadeInSection from "@/components/FadeInSection";
 import professorPortrait from "@/assets/professor-portrait.jpg";
 
 const aboutDetails = [
-  { label: "Current Position", value: "Professor, Department of Computer Science & Engineering" },
-  { label: "Institution", value: "National Institute of Technology" },
-  { label: "Experience", value: "15+ Years in Academia & Research" },
-  { label: "Research Interests", value: "Machine Learning, Image Processing, Pattern Recognition" },
+  { label: "Current Position", value: "IT Engineer, Faculty of Technical Sciences, University of Novi Sad" },
+  { label: "Education", value: "MSc Electrical & Computer Engineering (FTN, UNS) · MSc Engineering Management" },
+  { label: "Location", value: "Novi Sad, Republic of Serbia" },
+  { label: "Research Interests", value: "Smart Agriculture, AI & Machine Learning, IoT, Biomedical Engineering" },
 ];
 
 const AboutSection = () => (
@@ -16,7 +16,7 @@ const AboutSection = () => (
           <div className="md:col-span-2 flex justify-center">
             <img
               src={professorPortrait}
-              alt="Dr. Arunprasath — Academic Portrait"
+              alt="Vladimir R. Pejanović — Portrait"
               className="w-56 md:w-64 rounded-md shadow-sm object-cover aspect-[3/4]"
               loading="lazy"
             />
@@ -24,10 +24,12 @@ const AboutSection = () => (
           <div className="md:col-span-3">
             <h2 className="text-3xl font-bold mb-4">About</h2>
             <p className="text-base leading-relaxed text-foreground/85 mb-6 font-body">
-              Dr. Arunprasath is an experienced academic professional specializing in Computer Science &amp; Engineering.
-              With a strong commitment to research excellence and student mentorship, his academic contributions
-              focus on machine learning, medical image processing, and computational intelligence. He has published
-              extensively in reputed international journals and conferences.
+              Economist and engineer with a Master's in Engineering Management, a Master's in Electrical &amp; Computer
+              Engineering (ICT) and a Master's in Measurement-Information Systems from the Faculty of Technical Sciences,
+              University of Novi Sad. Experienced in financial operations, accounting analysis, market research,
+              IT research, artificial intelligence, machine learning, and smart agriculture. Currently employed as an
+              IT engineer at the Faculty of Technical Sciences while actively publishing research across IEEE, SCI,
+              and international conferences.
             </p>
             <div className="space-y-3">
               {aboutDetails.map((d) => (

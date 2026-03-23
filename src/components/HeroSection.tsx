@@ -12,11 +12,11 @@ const HeroSection = () => (
     <div className="absolute inset-0 bg-[#3a2718]/60" />
     <div className="container relative z-10 text-center">
       <FadeInSection>
-        <h1 className="text-6xl md:text-8xl font-bold mb-5 tracking-tight text-[hsl(var(--background))]">
-          Dr. Arunprasath
+        <h1 className="text-5xl md:text-8xl font-bold mb-5 tracking-tight text-[hsl(var(--background))]">
+          Vladimir R. Pejanović
         </h1>
         <p className="text-sm md:text-base font-body font-medium tracking-[0.35em] uppercase text-[hsl(var(--background))]/80 mb-10">
-          Professor &nbsp;•&nbsp; Researcher &nbsp;•&nbsp; Academic Mentor
+          IT Expert &nbsp;•&nbsp; Economist &nbsp;•&nbsp; Researcher
         </p>
         <Button
           size="lg"

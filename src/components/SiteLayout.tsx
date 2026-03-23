@@ -5,7 +5,7 @@ const navLinks = [
   { label: "Experience", href: "#experience" },
   { label: "Publications", href: "#publications" },
   { label: "Research", href: "#research" },
-  { label: "Teaching", href: "#teaching" },
+  { label: "Education", href: "#teaching" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -13,7 +13,7 @@ const SiteHeader = () => (
   <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
     <div className="container flex items-center justify-between h-14">
       <a href="#" className="font-heading text-lg font-bold text-accent">
-        Dr. Arunprasath
+        V. R. Pejanović
       </a>
       <nav className="hidden md:flex gap-6">
         {navLinks.map((link) => (
@@ -34,7 +34,7 @@ const SiteFooter = () => (
   <footer className="py-8 border-t border-border">
     <div className="container text-center">
       <p className="text-xs text-muted-foreground font-body">
-        © {new Date().getFullYear()} Dr. Arunprasath. All rights reserved.
+        © {new Date().getFullYear()} Vladimir R. Pejanović. All rights reserved.
       </p>
     </div>
   </footer>
