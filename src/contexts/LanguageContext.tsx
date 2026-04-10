@@ -38,8 +38,12 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     return Array.isArray(val) ? val : [];
   };
 
+  const tData = (key: string): any => {
+    return get(translations[lang], key) ?? get(translations.en, key);
+  };
+
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t, tArray }}>
+    <LanguageContext.Provider value={{ lang, setLang, t, tArray, tData }}>
       <div dir={lang === "ar" ? "rtl" : "ltr"}>
         {children}
       </div>
