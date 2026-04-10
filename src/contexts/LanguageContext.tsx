@@ -5,6 +5,7 @@ export type Language = "en" | "ru" | "sr" | "zh" | "de" | "ar";
 interface LanguageContextType {
   lang: Language;
   setLang: (lang: Language) => void;
+  tData: (key: string) => any;
   t: (key: string) => string;
   tArray: (key: string) => string[];
 }
