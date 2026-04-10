@@ -2,12 +2,10 @@ import FadeInSection from "@/components/FadeInSection";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const ExperienceSection = () => {
-  const { t, lang } = useLanguage();
-  const roles: any[] = ((() => {
-    // Access nested translation data
-    const { translations } = require("@/i18n/translations");
-    return translations[lang]?.experience?.roles ?? translations.en.experience.roles;
-  })());
+  const { t, tData } = useLanguage();
+  const roles = tData("experience.roles") as Array<{
+    role: string; department: string; institution: string; period: string; details: string[];
+  }>;
 
   return (
     <section id="experience" className="py-16 md:py-20">
@@ -16,7 +14,7 @@ const ExperienceSection = () => {
           <h2 className="text-3xl font-bold mb-10 text-center">{t("experience.heading")}</h2>
         </FadeInSection>
         <div className="max-w-3xl mx-auto space-y-0">
-          {roles.map((exp: any, i: number) => (
+          {roles.map((exp, i) => (
             <FadeInSection key={i} delay={i * 0.08}>
               <div className="relative pl-8 pb-10 border-l-2 border-border last:pb-0">
                 <div className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-primary" />
@@ -26,7 +24,7 @@ const ExperienceSection = () => {
                   {exp.institution} &nbsp;|&nbsp; {exp.period}
                 </p>
                 <ul className="list-disc list-inside space-y-1 text-foreground/85 font-body text-sm">
-                  {exp.details.map((d: string, j: number) => (
+                  {exp.details.map((d, j) => (
                     <li key={j}>{d}</li>
                   ))}
                 </ul>

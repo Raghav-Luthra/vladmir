@@ -1,5 +1,7 @@
 import FadeInSection from "@/components/FadeInSection";
+import { useLanguage } from "@/contexts/LanguageContext";
 
+// Publications stay in English (academic citations are not translated)
 const ieeePubs = [
   'V. Pejanović and M. Urekar, "Retrofitting Legacy Photo-Sensor Infrastructure for Hybrid Smart Agriculture and Industry 4.0," 2025 12th International Conference on Electrical, Electronic and Computing Engineering (IcETRAN), Čačak, Serbia, 2025, pp. 1–6.',
   'J. Tomić, V. Pejanović, Č. Zoltan and P. Sovilj, "Machine Learning Methods in Measurements of Photovoltaic Power Plants," 2025 12th International Conference on Electrical, Electronic and Computing Engineering (IcETRAN), Čačak, Serbia, 2025, pp. 1–5.',
@@ -23,43 +25,47 @@ const selectedConf = [
   'V. Pejanović (2023). IT Trends — Knowledge-Based Development. XXX Scientific Conference "Technology, Culture and Development", Tivat and Podgorica, Montenegro.',
 ];
 
-const PublicationsSection = () => (
-  <section id="publications" className="py-16 md:py-20 bg-card">
-    <div className="container">
-      <FadeInSection>
-        <h2 className="text-3xl font-bold mb-10 text-center">Selected Publications</h2>
-      </FadeInSection>
+const PublicationsSection = () => {
+  const { t } = useLanguage();
 
-      <div className="max-w-3xl mx-auto space-y-10">
-        <FadeInSection delay={0.05}>
-          <h3 className="text-xl font-bold font-heading mb-4">IEEE Xplore Publications</h3>
-          <ol className="list-decimal list-inside space-y-3">
-            {ieeePubs.map((p, i) => (
-              <li key={i} className="text-sm leading-relaxed text-foreground/90 font-body">{p}</li>
-            ))}
-          </ol>
+  return (
+    <section id="publications" className="py-16 md:py-20 bg-card">
+      <div className="container">
+        <FadeInSection>
+          <h2 className="text-3xl font-bold mb-10 text-center">{t("publications.heading")}</h2>
         </FadeInSection>
 
-        <FadeInSection delay={0.1}>
-          <h3 className="text-xl font-bold font-heading mb-4">SCI & Indexed Journal Articles</h3>
-          <ol className="list-decimal list-inside space-y-3">
-            {sciPubs.map((p, i) => (
-              <li key={i} className="text-sm leading-relaxed text-foreground/90 font-body">{p}</li>
-            ))}
-          </ol>
-        </FadeInSection>
+        <div className="max-w-3xl mx-auto space-y-10">
+          <FadeInSection delay={0.05}>
+            <h3 className="text-xl font-bold font-heading mb-4">{t("publications.ieeeTitle")}</h3>
+            <ol className="list-decimal list-inside space-y-3">
+              {ieeePubs.map((p, i) => (
+                <li key={i} className="text-sm leading-relaxed text-foreground/90 font-body">{p}</li>
+              ))}
+            </ol>
+          </FadeInSection>
 
-        <FadeInSection delay={0.15}>
-          <h3 className="text-xl font-bold font-heading mb-4">Selected Conference Presentations</h3>
-          <ol className="list-decimal list-inside space-y-3">
-            {selectedConf.map((p, i) => (
-              <li key={i} className="text-sm leading-relaxed text-foreground/90 font-body">{p}</li>
-            ))}
-          </ol>
-        </FadeInSection>
+          <FadeInSection delay={0.1}>
+            <h3 className="text-xl font-bold font-heading mb-4">{t("publications.sciTitle")}</h3>
+            <ol className="list-decimal list-inside space-y-3">
+              {sciPubs.map((p, i) => (
+                <li key={i} className="text-sm leading-relaxed text-foreground/90 font-body">{p}</li>
+              ))}
+            </ol>
+          </FadeInSection>
+
+          <FadeInSection delay={0.15}>
+            <h3 className="text-xl font-bold font-heading mb-4">{t("publications.confTitle")}</h3>
+            <ol className="list-decimal list-inside space-y-3">
+              {selectedConf.map((p, i) => (
+                <li key={i} className="text-sm leading-relaxed text-foreground/90 font-body">{p}</li>
+              ))}
+            </ol>
+          </FadeInSection>
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default PublicationsSection;
