@@ -34,23 +34,17 @@ const WelcomeAnimation = ({ onComplete }: { onComplete: () => void }) => {
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#23170F] px-6 text-center transition-opacity duration-650 ease-out ${
+      className={`curtain-shell fixed inset-0 z-[9999] flex flex-col items-center justify-center px-6 text-center transition-opacity duration-650 ease-out ${
         phase === "fade-out" ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
       {/* Paper micro-texture & soft spotlight */}
       <div className="absolute inset-0 paper-grain opacity-15 pointer-events-none" />
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 48%, rgba(181, 132, 82, 0.12) 0%, rgba(25, 16, 10, 0.55) 70%)",
-        }}
-      />
+      <div className="curtain-spotlight absolute inset-0 pointer-events-none" />
 
       {/* Architectural inset frame */}
       <div
-        className={`absolute inset-5 sm:inset-8 border border-[#C99B68]/20 pointer-events-none transition-all duration-1000 ease-out ${
+        className={`curtain-frame absolute inset-5 sm:inset-8 border pointer-events-none transition-all duration-1000 ease-out ${
           phase === "lines" ? "opacity-0 scale-[0.98]" : "opacity-100 scale-100"
         }`}
       />
@@ -59,7 +53,7 @@ const WelcomeAnimation = ({ onComplete }: { onComplete: () => void }) => {
       <button
         type="button"
         onClick={onComplete}
-        className="absolute top-8 right-8 sm:top-12 sm:right-12 z-20 font-mono text-[11px] uppercase tracking-[0.22em] text-[#F4EFE6]/55 hover:text-[#D8B48A] transition-colors px-2 py-1"
+        className="curtain-skip absolute top-8 right-8 sm:top-12 sm:right-12 z-20 font-mono text-[11px] uppercase tracking-[0.22em] transition-colors px-2 py-1"
       >
         {t("welcome.skip")} →
       </button>
@@ -70,16 +64,16 @@ const WelcomeAnimation = ({ onComplete }: { onComplete: () => void }) => {
           phase === "lines" ? "opacity-0 scale-95" : "opacity-100 scale-100"
         }`}
       >
-        <span className="w-10 sm:w-14 h-px bg-gradient-to-r from-transparent to-[#C99B68]/70" />
-        <span className="font-heading text-xs tracking-[0.35em] uppercase text-[#D8B48A] border border-[#C99B68]/35 px-3 py-1">
+        <span className="curtain-crest-line-l w-10 sm:w-14 h-px" />
+        <span className="curtain-crest-badge font-heading text-xs tracking-[0.35em] uppercase border px-3 py-1">
           V · R · P
         </span>
-        <span className="w-10 sm:w-14 h-px bg-gradient-to-l from-transparent to-[#C99B68]/70" />
+        <span className="curtain-crest-line-r w-10 sm:w-14 h-px" />
       </div>
 
       {/* Name */}
       <h1
-        className={`relative z-10 font-heading text-4xl sm:text-5xl md:text-6xl font-semibold text-[#F7F3EC] tracking-tight transition-all duration-700 ease-out ${
+        className={`hero-title relative z-10 font-heading text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight transition-all duration-700 ease-out ${
           phase === "lines"
             ? "opacity-0 translate-y-5"
             : "opacity-100 translate-y-0"
@@ -90,7 +84,7 @@ const WelcomeAnimation = ({ onComplete }: { onComplete: () => void }) => {
 
       {/* Subtitle */}
       <p
-        className={`relative z-10 mt-4 font-body text-[11px] sm:text-xs md:text-sm tracking-[0.25em] md:tracking-[0.35em] uppercase text-[#D8B48A] transition-all duration-700 ease-out ${
+        className={`hero-eyebrow relative z-10 mt-4 font-body text-[11px] sm:text-xs md:text-sm tracking-[0.25em] md:tracking-[0.35em] uppercase transition-all duration-700 ease-out ${
           phase === "name" || phase === "lines"
             ? "opacity-0 translate-y-3"
             : "opacity-100 translate-y-0"
@@ -101,14 +95,14 @@ const WelcomeAnimation = ({ onComplete }: { onComplete: () => void }) => {
 
       {/* Bottom hairline */}
       <div
-        className={`relative z-10 h-px bg-gradient-to-r from-transparent via-[#C99B68]/65 to-transparent mt-7 transition-all duration-900 ease-out ${
+        className={`hero-divider relative z-10 h-px mt-7 transition-all duration-900 ease-out ${
           phase === "lines" ? "w-0 opacity-0" : "w-44 opacity-100"
         }`}
       />
 
       {/* Location */}
       <p
-        className={`relative z-10 mt-5 font-mono text-[10px] md:text-[11px] tracking-[0.24em] uppercase text-[#F7F3EC]/50 transition-all duration-700 ease-out delay-150 ${
+        className={`hero-scroll relative z-10 mt-5 font-mono text-[10px] md:text-[11px] tracking-[0.24em] uppercase transition-all duration-700 ease-out delay-150 ${
           phase === "title" || phase === "fade-out"
             ? "opacity-100 translate-y-0"
             : "opacity-0 translate-y-2"

@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 import Index from "@/pages/Index";
 import { translations } from "@/i18n/translations";
 import {
@@ -78,9 +79,11 @@ describe("publications dataset", () => {
 describe("portfolio UI rendering and interactions", () => {
   it("renders updated CV highlights, filters publications by tab/year/search, and switches languages", () => {
     const { container } = render(
-      <LanguageProvider>
-        <Index />
-      </LanguageProvider>
+      <ThemeProvider>
+        <LanguageProvider>
+          <Index />
+        </LanguageProvider>
+      </ThemeProvider>
     );
 
     expect(screen.getAllByText(/DAAD Research Fellow/i).length).toBeGreaterThan(0);
@@ -104,13 +107,40 @@ describe("portfolio UI rendering and interactions", () => {
 
   it("uses WhatsApp redirection instead of email links", () => {
     const { container } = render(
-      <LanguageProvider>
-        <Index />
-      </LanguageProvider>
+      <ThemeProvider>
+        <LanguageProvider>
+          <Index />
+        </LanguageProvider>
+      </ThemeProvider>
     );
 
     expect(container.querySelector('a[href^="mailto:"]')).toBeNull();
     const waLinks = container.querySelectorAll('a[href="https://wa.me/381638435527"]');
     expect(waLinks.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("defaults to Gentleman's Blue and switches to Brown via the footer circles", () => {
+    render(
+      <ThemeProvider>
+        <LanguageProvider>
+          <Index />
+        </LanguageProvider>
+      </ThemeProvider>
+    );
+
+    const brownBtn = screen.getByRole("button", { name: /Parchment & Bronze theme/i });
+    const blueBtn = screen.getByRole("button", { name: /Gentleman's Blue & Ivory theme/i });
+
+    expect(document.documentElement.getAttribute("data-theme")).toBe("blue");
+    expect(blueBtn).toHaveAttribute("aria-pressed", "true");
+    expect(brownBtn).toHaveAttribute("aria-pressed", "false");
+
+    fireEvent.click(brownBtn);
+    expect(document.documentElement.getAttribute("data-theme")).toBe("brown");
+    expect(brownBtn).toHaveAttribute("aria-pressed", "true");
+    expect(blueBtn).toHaveAttribute("aria-pressed", "false");
+
+    fireEvent.click(blueBtn);
+    expect(document.documentElement.getAttribute("data-theme")).toBe("blue");
   });
 });

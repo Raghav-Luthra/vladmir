@@ -16,11 +16,11 @@ const AboutSection = () => {
               <div className="group relative w-64 sm:w-72">
                 {/* Offset archival frame */}
                 <div className="absolute -bottom-3 -right-3 rtl:right-auto rtl:-left-3 inset-0 border border-primary/45 pointer-events-none transition-transform duration-500 ease-out group-hover:translate-x-1 group-hover:translate-y-1" />
-                <div className="relative overflow-hidden border border-border bg-surface shadow-[0_14px_34px_-16px_rgba(43,29,19,0.28)]">
+                <div className="portrait-frame relative overflow-hidden border border-border bg-surface">
                   <img
                     src={professorPortrait}
                     alt="Vladimir R. Pejanović — Portrait"
-                    className="w-full object-cover aspect-[3/4] transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                    className="portrait-img w-full object-cover aspect-[3/4] transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                     loading="lazy"
                   />
                 </div>

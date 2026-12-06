@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X, ArrowUp } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useTheme } from "@/contexts/ThemeContext";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 const navItems = [
@@ -35,7 +36,7 @@ const SiteHeader = () => {
     <header
       className={`sticky top-0 z-50 backdrop-blur-md border-b transition-all duration-300 ${
         scrolled
-          ? "bg-background/95 border-border/90 shadow-[0_6px_24px_-16px_rgba(43,29,19,0.22)]"
+          ? "bg-background/95 border-border/90 header-elevated"
           : "bg-background/85 border-border/50"
       }`}
     >
@@ -114,11 +115,13 @@ const SiteHeader = () => {
 
 const SiteFooter = () => {
   const { t } = useLanguage();
+  const { theme, setTheme } = useTheme();
+
   return (
     <footer className="relative py-12 bg-background border-t border-border/80">
       <div className="container">
         <div className="editorial-rule mb-8 max-w-md mx-auto" />
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left rtl:sm:text-right">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left rtl:md:text-right">
           <div>
             <p className="font-heading text-lg font-semibold text-heading">
               {t("hero.name")}
@@ -127,10 +130,38 @@ const SiteFooter = () => {
               {t("welcome.institution")}
             </p>
           </div>
-          <div className="flex items-center gap-6">
+
+          <div className="flex flex-wrap items-center justify-center gap-5">
+            <div
+              className="theme-swatch-group"
+              role="group"
+              aria-label={t("footer.themeLabel")}
+            >
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground pr-0.5">
+                {t("footer.themeLabel")}
+              </span>
+              <button
+                type="button"
+                onClick={() => setTheme("brown")}
+                aria-label={t("footer.themeBrown")}
+                aria-pressed={theme === "brown"}
+                title={t("footer.themeBrown")}
+                className="theme-swatch theme-swatch--brown"
+              />
+              <button
+                type="button"
+                onClick={() => setTheme("blue")}
+                aria-label={t("footer.themeBlue")}
+                aria-pressed={theme === "blue"}
+                title={t("footer.themeBlue")}
+                className="theme-swatch theme-swatch--blue"
+              />
+            </div>
+
             <p className="text-xs text-muted-foreground font-body">
               {t("footer.copyright").replace("{year}", new Date().getFullYear().toString())}
             </p>
+
             <a
               href="#"
               aria-label={t("footer.backToTop")}
