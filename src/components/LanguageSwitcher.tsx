@@ -41,7 +41,7 @@ const LanguageSwitcher = () => {
         <ChevronDown className={`w-3 h-3 opacity-65 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div className="absolute right-0 rtl:right-auto rtl:left-0 top-full mt-2 w-44 bg-popover border border-border rounded-md shadow-[0_14px_34px_-12px_rgba(43,29,19,0.22)] z-50 overflow-hidden py-1">
+        <div className="dropdown-surface absolute right-0 rtl:right-auto rtl:left-0 top-full mt-2 w-44 bg-popover border border-border rounded-md z-50 overflow-hidden py-1">
           {languages.map((l) => (
             <button
               key={l.code}

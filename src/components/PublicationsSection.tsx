@@ -129,7 +129,7 @@ const PublicationsSection = () => {
                     onClick={() => setActiveTab(tab.id)}
                     className={`px-4 py-2 rounded-sm text-xs sm:text-sm font-body font-medium transition-all duration-200 border ${
                       isActive
-                        ? "bg-accent text-accent-foreground border-accent shadow-[0_6px_18px_-10px_rgba(43,29,19,0.5)]"
+                        ? "bg-accent text-accent-foreground border-accent tab-active-shadow"
                         : "bg-surface/90 text-foreground/80 border-border hover:border-primary/60 hover:text-accent"
                     }`}
                   >

@@ -298,6 +298,9 @@ export const translations: Record<string, any> = {
     footer: {
       copyright: "© {year} Vladimir R. Pejanović. All rights reserved.",
       backToTop: "Top",
+      themeLabel: "Theme",
+      themeBrown: "Parchment & Bronze theme",
+      themeBlue: "Gentleman's Blue & Ivory theme",
     },
   },
 
@@ -601,6 +604,9 @@ export const translations: Record<string, any> = {
     footer: {
       copyright: "© {year} Владимир Р. Пеянович. Все права защищены.",
       backToTop: "Наверх",
+      themeLabel: "Тема",
+      themeBrown: "Пергамент и бронза",
+      themeBlue: "Благородный синий и слоновая кость",
     },
   },
 
@@ -904,6 +910,9 @@ export const translations: Record<string, any> = {
     footer: {
       copyright: "© {year} Vladimir R. Pejanović. Sva prava zadržana.",
       backToTop: "Vrh",
+      themeLabel: "Tema",
+      themeBrown: "Pergament i bronza",
+      themeBlue: "Kraljevsko plava i slonovača",
     },
   },
 
@@ -1207,6 +1216,9 @@ export const translations: Record<string, any> = {
     footer: {
       copyright: "© {year} 弗拉基米尔·R·佩亚诺维奇。保留所有权利。",
       backToTop: "顶部",
+      themeLabel: "主题",
+      themeBrown: "羊皮纸与青铜主题",
+      themeBlue: "绅士蓝与象牙白主题",
     },
   },
 
@@ -1510,6 +1522,9 @@ export const translations: Record<string, any> = {
     footer: {
       copyright: "© {year} Vladimir R. Pejanović. Alle Rechte vorbehalten.",
       backToTop: "Nach oben",
+      themeLabel: "Design",
+      themeBrown: "Pergament & Bronze",
+      themeBlue: "Gentlemen-Blau & Elfenbein",
     },
   },
 
@@ -1813,6 +1828,9 @@ export const translations: Record<string, any> = {
     footer: {
       copyright: "© {year} فلاديمير ر. بيانوفيتش. جميع الحقوق محفوظة.",
       backToTop: "الأعلى",
+      themeLabel: "المظهر",
+      themeBrown: "مظهر الرق والبرونز",
+      themeBlue: "مظهر الأزرق الكلاسيكي والعاجي",
     },
   },
 };
